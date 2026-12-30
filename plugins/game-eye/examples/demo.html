@@ -1,0 +1,10 @@
+<!doctype html>
+<!-- A tiny three.js scene with the eye attached: a red box, a blue ball behind it, a gold cone, on a floor. -->
+<html lang="en"><head><meta charset="utf-8"><title>game-eye demo</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#141a26}</style></head><body>
+<script>
+  const v = new URLSearchParams(location.search).get('vendor') || 'https://unpkg.com/three@0.187.0';
+  const im = document.createElement('script'); im.type = 'importmap';
+  im.textContent = JSON.stringify({ imports: { three: v + '/build/three.module.js' } }); document.head.appendChild(im);
+  const m = document.createElement('script'); m.type = 'module'; m.src = './demo.js'; document.body.appendChild(m);
+</script></body></html>

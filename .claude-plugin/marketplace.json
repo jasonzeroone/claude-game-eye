@@ -1,0 +1,8 @@
+{
+  "name": "jasonzeroone",
+  "description": "Eyes for Claude on games, 3D models and images.",
+  "owner": { "name": "JasonZeroOne" },
+  "plugins": [
+    { "name": "game-eye", "source": "./plugins/game-eye", "description": "Gives Claude eyes on a running browser game, a 3D model or an image: ray readouts as text first, pictures second." }
+  ]
+}

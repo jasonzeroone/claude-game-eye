@@ -1,0 +1,10 @@
+{
+  "name": "game-eye",
+  "displayName": "Game Eye",
+  "version": "1.0.0",
+  "description": "Gives Claude eyes on a running browser game, a 3D model or an image: ray readouts as text first, pictures second.",
+  "author": { "name": "JasonZeroOne" },
+  "repository": "https://github.com/jasonzeroone/claude-game-eye",
+  "license": "MIT",
+  "keywords": ["vision", "raycast", "threejs", "game-dev", "3d-models", "screenshots", "debugging"]
+}

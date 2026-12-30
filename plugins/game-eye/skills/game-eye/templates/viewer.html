@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- viewer.html: open a 3D model or image with Claude's eye attached. DEV TOOL, never shipped.
+     viewer.html?model=path/to/file[&type=obj][&mtl=x.mtl][&up=z|y][&vendor=./vendor/three][&bg=%23202124][&grid=0]
+     formats: glb gltf obj(+mtl) fbx stl dae usdz usd png jpg webp gif
+     vendor = folder holding build/three.module.js and examples/jsm/ (default: pinned three@0.187.0 on unpkg).
+     Extra commands on top of eye.js: centre, parts, show, solo, all, xray, focus, unfocus, pixel, zoom, clips, pose, bg. -->
+<html lang="en"><head><meta charset="utf-8"><title>eye viewer</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#202124;overflow:hidden;color:#ddd;font:14px system-ui}
+#msg{position:fixed;left:8px;top:6px;opacity:.8}#err{position:fixed;inset:auto 8px 8px 8px;color:#fff;background:#b00020;padding:8px;display:none;white-space:pre-wrap}</style>
+</head><body><div id="msg">loading…</div><div id="err"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const v = (q.get('vendor') || 'https://unpkg.com/three@0.187.0').replace(/\/$/, '');
+  const im = document.createElement('script'); im.type = 'importmap';
+  im.textContent = JSON.stringify({ imports: { three: v + '/build/three.module.js', 'three/addons/': v + '/examples/jsm/' } });
+  document.head.appendChild(im);
+  const m = document.createElement('script'); m.type = 'module'; m.src = './viewer.js'; document.body.appendChild(m);
+</script>
+</body></html>
