@@ -1,6 +1,6 @@
 ---
 name: game-eye
-description: Give Claude eyes on a running browser game (three.js, 2D canvas or any engine), a 3D model (.glb .gltf .obj .fbx .stl .dae .usdz) or an image/sprite sheet. Reads live state, what is where, what is under any screen point, a text "probe" picture, real screenshots from any camera angle, labelled screenshots naming every part, colour ID masks, and a model report (why a model is heavy: triangles, textures, draw calls, validation), all headless. Use whenever a task needs Claude to see or check something visual: a model, character, hero, level, HUD, camera, clipping, placement, part names, a bug report about how something looks, "look at it / check it / does it look right", or why a model is slow or heavy.
+description: "Give Claude eyes on a running browser game (three.js, 2D canvas or any engine), a 3D model (.glb .gltf .obj .fbx .stl .dae .usdz) or an image/sprite sheet. Reads live state, what is where, what is under any screen point, a text \"probe\" picture, real screenshots from any camera angle, labelled screenshots naming every part, colour ID masks, and a model report (why a model is heavy: triangles, textures, draw calls, validation), all headless. Use whenever a task needs Claude to see or check something visual: a model, character, hero, level, HUD, camera, clipping, placement, part names, a bug report about how something looks, \"look at it / check it / does it look right\", or why a model is slow or heavy."
 ---
 
 # game-eye: look before you claim

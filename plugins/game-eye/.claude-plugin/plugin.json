@@ -1,7 +1,7 @@
 {
   "name": "game-eye",
   "displayName": "Game Eye",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lets Claude see your browser game, 3D model or image: what is in view, how far away, what clips and why a model is heavy, as text first and pictures second. Needs Node 22+ and Chrome, Edge or Chromium.",
   "author": { "name": "JasonZeroOne" },
   "repository": "https://github.com/jasonzeroone/claude-game-eye",

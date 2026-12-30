@@ -80,7 +80,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
 async function serve(dir) {
   const home = resolve(dir);
   const srv = http.createServer((req, res) => {
-    let path; try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); return res.end(); }
+    let path; try { path = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname); } catch { res.writeHead(400); return res.end(); }
     const at = Object.keys(mounts).find((m) => path.startsWith(m)), root = at ? mounts[at] : home;
     const p = normalize(join(root, at ? path.slice(at.length) : path));
     if (!p.startsWith(root + sep) && p !== root) { res.writeHead(403); return res.end(); }
@@ -94,7 +94,7 @@ async function serve(dir) {
 
 // ---------- browser ----------
 function findBrowser() {
-  const c = [opt.browser, process.env.EYE_BROWSER,
+  const c = [opt.browser,
     'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
@@ -116,7 +116,7 @@ class CDP {
 async function launch() {
   if (opt.port) return { port: Number(opt.port), kill() {} };
   const exe = findBrowser();
-  if (!exe) throw new Error('No Chrome/Edge found: pass --browser <exe> or set EYE_BROWSER');
+  if (!exe) throw new Error('No Chrome/Edge found: pass --browser <exe>');
   const prof = mkdtempSync(join(tmpdir(), 'eye-'));
   const args = [opt.headed ? '' : '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`,
     '--no-first-run', '--no-default-browser-check', opt.gpu ? (process.platform === 'linux' ? '--use-angle=gl' : '') : '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
