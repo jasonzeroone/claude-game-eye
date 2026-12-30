@@ -3,6 +3,6 @@
   "description": "Eyes for Claude on games, 3D models and images.",
   "owner": { "name": "JasonZeroOne" },
   "plugins": [
-    { "name": "game-eye", "source": "./plugins/game-eye", "description": "Gives Claude eyes on a running browser game, a 3D model or an image: ray readouts as text first, pictures second." }
+    { "name": "game-eye", "source": "./plugins/game-eye", "description": "Lets Claude see your browser game, 3D model or image: what is in view, how far away, what clips and why a model is heavy, as text first and pictures second. Needs Node 22+ and Chrome, Edge or Chromium." }
   ]
 }
