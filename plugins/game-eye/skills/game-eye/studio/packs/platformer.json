@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "platformer",
+  "checks": [
+    {
+      "id": "platformer-check",
+      "path": "grounded",
+      "op": "eq",
+      "value": true,
+      "title": "Reach stable ground",
+      "mode": "any"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+:root{--route-panel:#1b2027;--route-edge:#363f49;--route-ink:#11161c}
+#builder{width:min(1120px,94vw);max-width:94vw;height:min(755px,92dvh);max-height:92dvh;padding:0;overflow:hidden;box-shadow:0 24px 90px #000a}
+#builder[open]{display:flex;flex-direction:column}
+#builder svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.builderHead,.builderFoot,.routeHeading,.fieldPair,.routeIdentity,.stepSelect,.stepTools,.checkHeading{display:flex;gap:10px;align-items:center}
+.builderHead,.builderFoot{padding:16px 23px;background:var(--route-panel);flex-wrap:wrap}
+.builderHead{border-bottom:1px solid var(--route-edge)}
+#builderTitle{font-size:19px;line-height:1.3}
+#routeProject,#stepCount,.stepInfo span,.dragHint,.settingHelp,#routeStatus{font-size:12px;color:var(--muted)}
+#routeProject,#routeLibrary,.stepInfo b,.stepInfo span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#routeProject{max-width:230px}
+#routeLibrary{width:clamp(210px,24vw,295px)}
+.routeBrand,.stepIcon,.iconOnly,.stepTools button,#palette button{display:flex;align-items:center;justify-content:center}
+.routeBrand,.stepIcon{background:#2a3726;color:var(--lime);border-radius:10px;width:40px;height:40px;flex-shrink:0}
+.iconOnly,.stepTools button{background:none;border-color:transparent;color:var(--muted);width:29px;height:29px;padding:0}
+#closeBuilder{font:24px/1 system-ui}
+.builderCore{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(355px,1fr);min-height:0;flex:1}
+.routeCanvas,.routeInspector{padding:20px 23px;min-width:0;overflow:auto}
+.routeCanvas{display:flex;flex-direction:column;background:var(--route-ink)}
+.routeInspector{border-left:1px solid var(--line)}
+#builder label{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:5px;font-size:12px;font-weight:500;color:#c5ccd6;min-width:0}
+#builder input,#builder label select{font:14px/1.3 'Segoe UI',system-ui,sans-serif;width:100%;min-width:0;color:var(--text);background:#13181e;padding:9px 10px}
+#builder input:focus,#builder label select:focus{border-color:var(--blue)}
+#builder input:user-invalid{border-color:var(--red)}
+.routeIdentity,.fieldPair{align-items:flex-end}
+.routeIdentity label:first-child{flex:1}
+.routeIdentity label+label{width:118px}
+.routeHeading{justify-content:space-between;margin-bottom:14px}
+.routeIdentity+.routeHeading{margin:22px 0 12px}
+#builder h3{font-size:15px;letter-spacing:-.2px;margin:0;font-weight:600}
+#stepCount{font-variant-numeric:tabular-nums}
+#palette{display:flex;gap:5px;flex-wrap:wrap}
+#palette button{gap:6px;padding:7px 10px;flex:auto;color:#e1e7ef;font-size:13px;cursor:grab}
+#palette svg{color:var(--blue)}
+.dragHint{margin:9px 0 15px}
+#stepList{list-style:none;padding:1px 3px;margin:0 -3px;flex:1;overflow:auto;min-height:200px}
+#stepList li{display:flex;gap:9px;align-items:center;padding:10px 9px 10px 12px;border:1px solid var(--route-edge);background:#1b2129;border-radius:10px;margin:0 0 9px;position:relative;cursor:grab}
+#stepList li.selected{border-color:#a9db61;background:#202a25;box-shadow:inset 3px 0 var(--lime)}
+#stepList li.dropTarget{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.stepTools{gap:0}
+.stepTools button{width:25px;height:29px}
+.stepTools .removeStep:hover,.checkHeading button:hover{color:var(--red)}
+.stepTools button:disabled{opacity:.22}
+.dragHandle,.stepIndex{color:#84909e;flex-shrink:0}
+.stepIndex{font:12px/1.4 'Cascadia Mono',Consolas,monospace}
+.stepSelect,.stepInfo{min-width:0}
+.stepSelect{flex:1;text-align:left;background:none;border:none;padding:0;cursor:grab}
+.stepInfo b,.stepInfo span{display:block}
+#stepList .stepSelect:hover{background:transparent}
+#stepList .stepSelect:hover b{color:var(--lime)}
+#stepList .stepTools button:hover:not(:disabled){border-color:#657480}
+#stepList .stepTools button:focus-visible{outline-offset:0}
+.stepInfo b{font-size:14px;font-weight:600}
+.stepInfo span{margin-top:2px}
+.stepIcon{height:34px;width:34px;border-radius:8px;background:#253444;color:#8fd0ff}
+.selected .stepIcon{background:#33452e;color:var(--lime)}
+.routeInspector #stepNumber{color:var(--lime)}
+#routeFields,.stepCheck{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+.fieldPair>label{flex:1}
+.settingHelp{margin:0}
+.checkHeading{justify-content:space-between}
+.checkHeading button{font-size:13px;padding:4px 8px}
+.checkHeading small{font-weight:600}
+.stepCheck{border:1px solid var(--line);border-radius:10px;padding:12px;background:#1b2128;gap:10px}
+.checkSection{border-top:1px solid var(--line);margin-top:6px;padding-top:16px}
+#addCheck{font-size:13px;color:var(--blue);background:none;border-style:dashed}
+.builderFoot{border-top:1px solid var(--route-edge)}
+#routeStatus{flex:1;font-size:13px;overflow-wrap:anywhere;max-height:84px;overflow:auto}
+#routeStatus .pass{color:var(--lime)}#routeStatus .error{color:var(--red)}
+#confirmReplay p{overflow-wrap:anywhere}
+#confirmReplay input[type=checkbox]{width:18px;height:18px;flex:none}
+#confirmReplay input[type=text],#routeEntry{min-width:0;max-width:65%}
+@media(max-width:940px){
+ .routeCanvas,.routeInspector{padding:16px}
+ .builderCore{grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr)}
+ .dragHandle{display:none!important}
+ .stepTools button{width:24px}
+}
+@media(max-width:740px){
+ #builder{width:96vw;max-width:96vw;height:96dvh;max-height:96dvh}
+ .builderCore{display:block;overflow:auto}
+ .routeCanvas,.routeInspector{padding:14px;overflow:visible}
+ .routeInspector{border-top:1px solid var(--line);border-left:0}
+ .builderHead,.builderFoot{padding:10px 14px;gap:7px}
+ .builderHead{display:grid;grid-template-columns:34px minmax(0,1fr) auto}
+ .routeBrand{width:33px;height:33px}
+ #builderTitle{font-size:16px}
+ #routeProject{max-width:100%}
+ .builderHead .stretch,.stepIndex{display:none}
+ #closeBuilder{grid-row:1;grid-column:3;justify-self:end}
+ #routeLibrary{grid-column:1/3;width:100%}
+ #stepList{min-height:0;max-height:40dvh;flex:auto}
+ #stepList li{gap:4px;padding:9px}
+ .stepTools button{width:31px;height:35px}
+ .stepSelect{gap:6px}
+ .stepIcon{width:30px;height:30px}
+ .routeIdentity label+label{width:92px}
+ #routeStatus{flex:1 0 100%;max-height:55px}
+ .builderFoot button{flex:auto;padding:9px}
+ #palette button{flex:1 0 28%;padding:8px 5px}
+}

@@ -1,0 +1,62 @@
+<header>
+  <svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true"><path d="M2 16 10 5H28L36 16 28 27H10Z" stroke="currentColor" stroke-width="2.7" fill="none"/><circle cx="19" cy="16" r="6" fill="currentColor"/><circle cx="21" cy="14" r="2" fill="#101619"/></svg>
+  <b>GAME EYE</b><span class="division">/</span> STUDIO <span class="spacer"></span> <span class="local">Offline recording</span>
+</header>
+<main>
+  <div class="heading"><h1>Sight replay</h1><div id="position" role="status"></div></div>
+  <div class="workspace">
+    <div>
+      <section class="monitor" aria-label="Captured view">
+        <div class="options">
+          <label class="observed"><input id="observed" type="checkbox" checked>Observed</label>
+          <label class="inferred"><input id="inferred" type="checkbox" checked>Inferred</label>
+          <label class="forecast"><input id="forecast" type="checkbox">Prior forecast</label>
+          <label id="unknown-control"><input type="checkbox" id="unlabeled">Unlabeled</label>
+        </div>
+        <div class="capture">
+          <img id="photo" alt="Captured frame">
+          <svg id="overlay" aria-hidden="true"></svg>
+          <strong id="missing" hidden>Frame image unavailable</strong>
+        </div>
+        <div class="transport">
+          <button id="prev" aria-label="Previous frame" title="Previous frame (left arrow)"><svg viewBox="0 0 20 20"><path d="M5 4V16M15 4 7 10 15 16Z"/></svg></button>
+          <button id="play">Play</button>
+          <button id="next" aria-label="Next frame" title="Next frame (right arrow)"><svg viewBox="0 0 20 20"><path d="M15 4V16M5 4 13 10 5 16Z"/></svg></button>
+          <input id="timeline" aria-label="Frame" type="range" min="0" step="1">
+          <output id="time" for="timeline"></output>
+        </div>
+      </section>
+      <section id="mneme" aria-label="Mneme" hidden>
+        <h2>Mneme <span id="resolution"></span></h2>
+        <div class="memory-panels">
+          <figure><figcaption>Camera <small id="screen-count"></small></figcaption>
+            <canvas id="screen-grid" width="256" height="256" role="img" aria-label="Camera grid"></canvas>
+          </figure>
+          <figure><figcaption>World <small id="world-count"></small></figcaption>
+            <canvas id="world-grid" width="256" height="256" role="img" aria-label="World grid"></canvas>
+          </figure>
+          <div class="memory-details">
+            <div class="key"><span class="observed">Observed</span><span class="inferred">Inferred</span><span class="hidden-cell">Hidden</span></div>
+            <p id="changes"></p>
+            <p id="effect"></p>
+            <p class="explain">Each 32 × 32 preview shows the strongest evidence per block. Empty cells have no evidence.</p>
+          </div>
+        </div>
+      </section>
+      <section class="tracks">
+        <h2>Visible objects <span id="count"></span></h2>
+        <div class="scroll">
+          <table><thead><tr><th scope="col">Track</th><th scope="col">Evidence</th><th scope="col">Layer</th><th scope="col">Center · px</th><th scope="col">Size · px</th><th scope="col">Velocity · px/s</th></tr></thead>
+          <tbody id="objects"></tbody></table>
+        </div>
+        <p id="empty" hidden>No visible tracks in this frame.</p>
+        <p class="help">A model suggests a label. An example matches a learned appearance. Scores rank matches within each method. A dot means no measurement.</p>
+      </section>
+    </div>
+    <aside>
+      <h2>Frame log</h2>
+      <div id="log"></div>
+    </aside>
+  </div>
+</main>
+<footer>Arrow keys step through frames. Space starts or pauses the replay. Dashed boxes mark estimates.</footer>

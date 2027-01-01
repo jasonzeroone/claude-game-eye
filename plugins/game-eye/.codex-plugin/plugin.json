@@ -1,0 +1,21 @@
+{
+  "name": "game-eye",
+  "version": "5.9.0",
+  "description": "Recognize objects, test motion and use local Mneme memory across playtests. Build 2D and 3D games, inspect Unity and Unreal and rehearse loadouts offline.",
+  "author": { "name": "JasonZeroOne" },
+  "repository": "https://github.com/YellowStoneCollections/Game-Eye",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Game Eye",
+    "shortDescription": "Recognize game objects, predict motion and remember tests",
+    "developerName": "YellowStone Collections",
+    "category": "Developer Tools",
+    "logo": "./.claude-plugin/icon.png",
+    "defaultPrompt": [
+      "Use Game Eye to capture a baseline for Sands Era II on mobile and desktop.",
+      "Use simulated sight to recognize game objects and check their motion against previous sessions.",
+      "Find the most expensive parts of my glTF model."
+    ]
+  }
+}

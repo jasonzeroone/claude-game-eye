@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "racing",
+  "checks": [
+    {
+      "id": "racing-check",
+      "path": "laps",
+      "op": "gte",
+      "value": 1,
+      "title": "Finish a lap",
+      "mode": "any"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 /*@dev-only:start*/
-// eye.js: lets Claude look at a running browser game.  DEV ONLY: never ship.  Engine-agnostic core.
+// eye.js: inspect a running browser game.  DEV ONLY: never ship.  Engine-agnostic core.
 // Drop next to the game's code (with the adapters/ folder), then once the game is running:
 //   import { attachEye } from './eye.js';
 //   attachEye({ THREE, scene, camera, renderer, controls, state, entities, commands })   // three.js game

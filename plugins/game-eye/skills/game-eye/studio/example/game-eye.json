@@ -1,0 +1,226 @@
+{
+  "name": "Harbor Watch · Design review",
+  "modules": {
+    "analysis": {
+      "world": {
+        "objects": [
+          {
+            "id": "Gate",
+            "center": [
+              5,
+              1,
+              3
+            ],
+            "size": [
+              3,
+              2,
+              1
+            ],
+            "groundY": 0
+          },
+          {
+            "id": "Store",
+            "center": [
+              1,
+              1,
+              6
+            ],
+            "size": [
+              3,
+              2,
+              2
+            ],
+            "groundY": 0
+          }
+        ],
+        "navigation": {
+          "rows": [
+            "############",
+            "#S...RRR...#",
+            "#.##.R.#...#",
+            "#..#.R.#..E#",
+            "#....RRR...#",
+            "############"
+          ]
+        }
+      },
+      "frames": [
+        {
+          "x": 0,
+          "z": 1,
+          "frameMs": 14,
+          "cpuMs": 6,
+          "gpuMs": 10
+        },
+        {
+          "x": 1,
+          "z": 0,
+          "frameMs": 15,
+          "cpuMs": 5,
+          "gpuMs": 12
+        },
+        {
+          "x": 1,
+          "z": 1,
+          "frameMs": 19,
+          "cpuMs": 6,
+          "gpuMs": 17
+        }
+      ],
+      "ui": {
+        "width": 390,
+        "height": 844,
+        "controls": [
+          {
+            "id": "Start",
+            "rect": [
+              115,
+              400,
+              160,
+              56
+            ],
+            "fg": "#ffffff",
+            "bg": "#0b3044",
+            "tabIndex": 0
+          }
+        ]
+      },
+      "audio": {
+        "events": [
+          {
+            "clip": "Gate",
+            "external": true,
+            "startMs": 120,
+            "durationMs": 400
+          }
+        ],
+        "required": [
+          {
+            "id": "arrive",
+            "clip": "Gate",
+            "timeMs": 100
+          }
+        ]
+      }
+    },
+    "balance": {
+      "seed": 12,
+      "trials": 1000,
+      "days": 30,
+      "units": [
+        {
+          "name": "Guard",
+          "hp": 27,
+          "attack": 9
+        },
+        {
+          "name": "Scout",
+          "hp": 22,
+          "attack": 8
+        }
+      ],
+      "enemies": [
+        {
+          "name": "Crab",
+          "hp": 31,
+          "attack": 7
+        }
+      ],
+      "loot": [
+        {
+          "name": "Pearl",
+          "weight": 1,
+          "expected": 0.35
+        },
+        {
+          "name": "Shell",
+          "weight": 3
+        }
+      ],
+      "recipes": [
+        {
+          "from": "ore",
+          "to": "bar",
+          "cost": 2,
+          "yield": 1
+        }
+      ],
+      "profiles": [
+        {
+          "name": "casual",
+          "income": 4,
+          "drain": 1,
+          "upgrades": [
+            5,
+            40
+          ]
+        },
+        {
+          "name": "regular",
+          "income": 8,
+          "drain": 1,
+          "upgrades": [
+            5,
+            40
+          ]
+        }
+      ]
+    },
+    "network": {
+      "clients": 12,
+      "teamSize": 3,
+      "ticks": 120,
+      "seed": 8,
+      "latencyMs": 75,
+      "jitterMs": 40,
+      "loss": 0.05,
+      "disconnect": {
+        "client": 1,
+        "at": 20,
+        "duration": 10
+      }
+    },
+    "saves": {
+      "fixture": {
+        "version": 1,
+        "level": 4,
+        "checkpoint": "Harbor",
+        "inventory": [
+          {
+            "id": "Spear",
+            "count": 1
+          }
+        ]
+      },
+      "migrations": [
+        {
+          "from": 1,
+          "to": 2,
+          "rename": {
+            "level": "rank"
+          }
+        }
+      ],
+      "after": {
+        "version": 2,
+        "rank": 4,
+        "checkpoint": "Harbor",
+        "inventory": [
+          {
+            "id": "Spear",
+            "count": 1
+          }
+        ]
+      }
+    }
+  },
+  "gate": {
+    "maxErrors": 0,
+    "required": [
+      "network",
+      "balance",
+      "saves",
+      "analysis"
+    ]
+  }
+}

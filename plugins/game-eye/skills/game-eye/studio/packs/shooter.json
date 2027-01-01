@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "shooter",
+  "checks": [
+    {
+      "id": "shooter-check",
+      "path": "ammo",
+      "op": "gte",
+      "value": 0,
+      "title": "Ammunition accounting"
+    }
+  ]
+}

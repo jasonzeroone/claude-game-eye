@@ -1,0 +1,146 @@
+{
+  "name": "Game Eye • Economy and recovery",
+  "modules": {
+    "labs": {
+      "economy": {
+        "days": 730,
+        "seed": 7,
+        "cohorts": [
+          {
+            "id": "weekend",
+            "players": 150,
+            "activity": 0.25,
+            "actions": 2
+          },
+          {
+            "id": "regular",
+            "players": 100,
+            "activity": 0.7,
+            "actions": 3
+          },
+          {
+            "id": "expert",
+            "players": 30,
+            "activity": 0.95,
+            "actions": 8
+          }
+        ],
+        "designs": [
+          {
+            "id": "current",
+            "income": 8,
+            "upkeep": 3,
+            "harvest": 3,
+            "consume": 2,
+            "upgrades": [
+              {
+                "price": 60,
+                "goods": 12
+              },
+              {
+                "price": 1600,
+                "goods": 300
+              }
+            ],
+            "combat": {
+              "trials": 300,
+              "units": [
+                {
+                  "name": "Guard",
+                  "hp": 31,
+                  "attack": 10,
+                  "armor": 1,
+                  "weapon": {
+                    "name": "Blade",
+                    "damage": 5
+                  }
+                },
+                {
+                  "name": "Scout",
+                  "hp": 24,
+                  "attack": 6,
+                  "weapon": {
+                    "name": "Bow",
+                    "damage": 3
+                  }
+                }
+              ],
+              "enemies": [
+                {
+                  "name": "Boar",
+                  "hp": 30,
+                  "attack": 8
+                },
+                {
+                  "name": "Wolf",
+                  "hp": 28,
+                  "attack": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "proposal",
+            "income": 6,
+            "upkeep": 3,
+            "harvest": 4,
+            "consume": 2,
+            "upgrades": [
+              {
+                "price": 60,
+                "goods": 12
+              },
+              {
+                "price": 800,
+                "goods": 350
+              }
+            ],
+            "combat": {
+              "trials": 300,
+              "units": [
+                {
+                  "name": "Guard",
+                  "hp": 31,
+                  "attack": 6,
+                  "armor": 1,
+                  "weapon": {
+                    "name": "Blade",
+                    "damage": 2
+                  }
+                },
+                {
+                  "name": "Scout",
+                  "hp": 24,
+                  "attack": 6,
+                  "weapon": {
+                    "name": "Bow",
+                    "damage": 3
+                  }
+                }
+              ],
+              "enemies": [
+                {
+                  "name": "Boar",
+                  "hp": 30,
+                  "attack": 8
+                },
+                {
+                  "name": "Wolf",
+                  "hp": 28,
+                  "attack": 7
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "web3": {}
+    }
+  },
+  "gate": {
+    "required": [
+      "labs"
+    ],
+    "blockUnverified": true
+  }
+}

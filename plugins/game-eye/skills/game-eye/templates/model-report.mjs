@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// model-report.mjs: a text report on a .glb / .gltf file, so Claude can see why a model is heavy or broken
+// model-report.mjs: a text report on a .glb / .gltf file to identify costly or broken models
 // without rendering it. Zero dependencies (Node 22+). DEV TOOL: never ship it.
 //
 //   node model-report.mjs model.glb                         parts, triangles, draw calls, materials, textures, findings

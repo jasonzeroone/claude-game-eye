@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Game Eye",
+  "Description": "Read-only scene and frame inspection for isolated Unreal development copies.",
+  "Category": "Testing",
+  "CreatedBy": "YellowStone Collections",
+  "EnabledByDefault": false,
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "GameEye",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "TargetConfigurationDenyList": ["Shipping", "Test"]
+    }
+  ]
+}

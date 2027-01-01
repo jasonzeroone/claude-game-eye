@@ -1,0 +1,3 @@
+interface:
+  display_name: "Game Eye"
+  short_description: "Recognize game objects, predict motion and remember tests"

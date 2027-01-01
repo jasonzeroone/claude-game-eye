@@ -1,0 +1,11 @@
+export const PLAYER_RADIUS=.36;
+export const PLAYER_HEIGHT=1.55;
+export const MAX_JUMP_HEIGHT=1.4;
+export const MAX_JUMP_DISTANCE=3.5;
+export const TICK=1/120;
+export const WORLD_EDGE=10;
+export const playerStats=Object.freeze({radius:PLAYER_RADIUS,hurtRadius:.30,attackRadius:1.05,maxHp:12,speed:5,acceleration:24,brake:28});
+export const tower=Object.freeze({id:'tower',x:0,y:0,w:2,h:1.6,height:3});
+export const weapon=Object.freeze({cooldown:.24,speed:32,radius:.14,visualRadius:.12,life:.65,capacity:24});
+export const effects=Object.freeze({stop:.04,flash:.08,capacity:128,burst:10});
+export const guard=Object.freeze({radius:.34,hurtRadius:.29,attackRadius:.8,maxHp:25,speed:1.6,aggro:4.5,windup:.48,active:.12,recovery:.7,damage:2});

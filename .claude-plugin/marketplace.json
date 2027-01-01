@@ -1,8 +1,14 @@
 {
   "name": "jasonzeroone",
-  "description": "Eyes for Claude on games, 3D models and images.",
-  "owner": { "name": "JasonZeroOne" },
+  "description": "Game Eye for Claude Code and Codex. Original by JasonZeroOne, version 5.9 developed by YellowStone Collections.",
+  "owner": {
+    "name": "JasonZeroOne"
+  },
   "plugins": [
-    { "name": "game-eye", "source": "./plugins/game-eye", "description": "Lets Claude see your browser game, 3D model or image: what is in view, how far away, what clips and why a model is heavy, as text first and pictures second. Needs Node 22+ and Chrome, Edge or Chromium." }
+    {
+      "name": "game-eye",
+      "source": "./plugins/game-eye",
+      "description": "Recognize objects, test motion and use local Mneme memory across playtests. Build 2D and 3D games, inspect Unity and Unreal and rehearse loadouts offline."
+    }
   ]
 }

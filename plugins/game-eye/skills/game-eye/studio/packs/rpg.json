@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "rpg",
+  "checks": [
+    {
+      "id": "rpg-check",
+      "path": "inventory.weight",
+      "op": "lte",
+      "value": 120,
+      "title": "Backpack capacity"
+    }
+  ]
+}

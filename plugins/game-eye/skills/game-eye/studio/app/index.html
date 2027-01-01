@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Eye • Desktop</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="scenarios.css">
+<script type="module" src="ui.js"></script>
+</head>
+<body>
+<header>
+  <span class="logo"><svg width="36" height="33" viewBox="0 0 42 36" fill="none" aria-hidden="true"><path d="M2 18 12 6h18l10 12-10 12H12Z" stroke="currentColor" stroke-width="3"/><circle cx="21" cy="18" r="7" fill="currentColor"/><circle cx="23" cy="16" r="2" fill="#171d21"/></svg> Game Eye <small>5.9</small></span>
+  <select id="project" aria-label="Project"></select>
+  <button id="engines" class="quiet"></button>
+  <span class="stretch"></span>
+  <span id="state" role="status"></span>
+  <button id="refresh" title="Refresh plan and reports" aria-label="Refresh">↻</button>
+  <button id="scenarios" disabled>Scenarios</button>
+  <button id="setup" class="accent" title="Create a local game-eye.json plan" hidden>Set up project</button>
+  <button id="schedule">Schedule</button>
+  <button class="accent" id="start">▶　Run checks</button>
+  <button id="stop" class="danger" hidden>■　Stop</button>
+</header>
+<div id="notice" role="alert" hidden></div>
+<main>
+  <section class="viewport">
+    <div class="bar">
+      <div class="modes">
+        <button data-mode="bounds" class="active">3D scene</button>
+        <button data-mode="preview">Live camera</button>
+      </div>
+      <div class="stretch"></div>
+      <span id="connection"></span>
+    </div>
+    <div id="display">
+      <canvas id="scene" tabindex="0" aria-label="Scene bounds. Drag or use arrow keys to orbit. Scroll to zoom."></canvas>
+      <img id="camera" alt="Captured game view" hidden>
+      <div id="empty" hidden></div>
+      <span id="caption"></span>
+      <div class="hud">
+        <button id="home">Fit</button>
+        <button id="top">Top</button>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+      </div>
+      <span id="hint">Drag to orbit　·　Scroll to zoom　·　Click to select</span>
+    </div>
+    <div id="native" hidden>
+      <button id="capture">Capture</button>
+      <button id="select">Select in editor</button>
+      <button id="pause">Pause</button>
+      <button id="arm">Break on fault</button>
+      <button id="overlay">Show overlay</button>
+    </div>
+  </section>
+  <aside>
+    <section id="inspect">
+      <div class="bar"><h2>Inspector</h2><small id="counter"></small></div>
+      <select id="object" aria-label="Selected object"></select>
+      <div id="details"></div>
+    </section>
+    <section id="performance">
+      <div class="bar"><h2>Performance</h2><span id="sample"></span></div>
+      <div id="stats"></div>
+      <canvas id="graph" aria-label="Frame duration in milliseconds"></canvas>
+      <div id="legend"></div>
+    </section>
+  </aside>
+  <section class="review">
+    <div class="bar">
+      <div id="tabs">
+        <button data-tab="findings" class="active">Findings</button>
+        <button data-tab="tasks">Tasks</button>
+        <button data-tab="runs">History</button>
+        <button data-tab="recordings">Recordings</button>
+      </div>
+      <input id="search" type="search" aria-label="Filter findings" placeholder="Filter findings">
+    </div>
+    <div id="headline"></div>
+    <div id="rows"></div>
+  </section>
+</main>
+<dialog id="builder" aria-labelledby="builderTitle">
+  <div class="builderHead">
+    <div class="routeBrand" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22">
+      <circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/>
+      <path d="M8.5 5H16a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h7.5"/>
+    </svg></div>
+    <div><h2 id="builderTitle">Scenario builder</h2><div id="routeProject"></div></div>
+    <span class="stretch"></span>
+    <select id="routeLibrary" aria-label="Saved scenarios"></select>
+    <button id="newRoute">+ New</button>
+    <button class="iconOnly" id="closeBuilder" aria-label="Close scenario builder">×</button>
+  </div>
+  <div class="builderCore">
+    <div class="routeCanvas">
+      <div class="routeIdentity">
+        <label>Scenario name<input id="routeName" required maxlength="64" spellcheck="false"></label>
+        <label>Seed<input id="routeSeed" type="number" min="0" max="4294967295" required></label>
+      </div>
+      <div class="routeHeading"><h3>Sequence</h3><span id="stepCount"></span></div>
+      <div id="palette" role="group" aria-label="Add a step"></div>
+      <p class="dragHint">Click or drag to add a step. Use Alt + ↑ or ↓ to reorder it.</p>
+      <ol id="stepList" aria-label="Scenario steps"></ol>
+    </div>
+    <div class="routeInspector">
+      <div class="routeHeading"><h3>Step settings</h3><small id="stepNumber"></small></div>
+      <div id="routeFields"></div>
+    </div>
+  </div>
+  <div class="builderFoot">
+    <div id="routeStatus" role="status" aria-live="polite"></div>
+    <button id="saveRoute">Save new version</button>
+    <button class="accent" id="replayRoute">▶　Replay</button>
+    <button class="danger" id="stopReplay" hidden>■　Stop replay</button>
+  </div>
+</dialog>
+<dialog id="confirmReplay" aria-labelledby="replayTitle">
+  <h2 id="replayTitle">Replay offline scenario</h2>
+  <p id="replaySummary"></p>
+  <label>Browser entry<input id="routeEntry" required placeholder="web/index.html" spellcheck="false"></label>
+  <p>Use a separate build folder with the disposable __gameEyePlay adapter. Game Eye will run this scenario twice, retry failures and save the results locally.</p>
+  <label><input type="checkbox" id="replayTrust">I trust this build and its Playwright installation. It uses disposable data with no production connections.</label>
+  <div class="bar"><button id="cancelReplay">Cancel</button><button class="accent" id="verifyReplay" disabled>Start replay</button></div>
+</dialog>
+<dialog id="discardDialog" aria-labelledby="discardTitle">
+  <h2 id="discardTitle">Discard unsaved edits?</h2>
+  <p>Saved versions will stay available in this project.</p>
+  <div class="bar"><button id="keepEditing">Keep editing</button><button class="danger" id="discardEdits">Discard edits</button></div>
+</dialog>
+<dialog id="confirm">
+  <form id="params">
+    <h2 id="prompt"></h2>
+    <p id="summary"></p>
+    <div id="timing">
+      <label>Start after (minutes)<input id="delay" type="number" min="1" max="10080" value="10" required></label>
+      <label>Number of runs<input id="count" type="number" min="1" max="96" value="1" required></label>
+      <label>Rest between runs (minutes)<input id="interval" type="number" min="1" max="1440" value="60" required></label>
+      <p>Schedules run while this app is open. Stop cancels any remaining runs.</p>
+    </div>
+    <label id="permission"><input id="trust" type="checkbox">I trust this project's code and Playwright installation. This build uses only disposable offline data.</label>
+    <div class="bar"><button type="button" id="cancel">Cancel</button><button id="queue" class="accent">Schedule checks</button></div>
+  </form>
+</dialog>
+<dialog id="about">
+  <h2>Detected engines</h2><p id="found"></p>
+  <p>Game Eye checks standard installation locations. A detected engine can still require setup or a compatible compiler.</p>
+  <button id="dismiss">Close</button>
+</dialog>
+</body></html>

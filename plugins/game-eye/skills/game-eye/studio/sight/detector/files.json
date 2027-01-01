@@ -1,0 +1,22 @@
+{
+  "config.json": [
+    583,
+    "d64b634b32bcc85f1580d103f731a6949d9cbb9749f19eb75b6e06c86b81eb28"
+  ],
+  "preprocessor_config.json": [
+    576,
+    "7f1386f6b36981b62f76447375ec20470656179fea4e47b6e22e2d896376e8ce"
+  ],
+  "tokenizer_config.json": [
+    925,
+    "2c49c1bc8de9f6f5189fb3e6cbadfe656431174a83064be3aac4f6e0f131f7d0"
+  ],
+  "tokenizer.json": [
+    2224253,
+    "50b24e94079fb11cb1503f65fef0ed08044186a1cd118c79683991554d9a5b23"
+  ],
+  "onnx/model.onnx": [
+    612150529,
+    "38d7e8b11298ab99fc5929d785062baffca296c2bf9976b050c4fa68802c6b80"
+  ]
+}

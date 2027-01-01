@@ -1,0 +1,142 @@
+{
+  "name": "Synthetic optimization review",
+  "modules": {
+    "quality": {
+      "optimization": {
+        "before": {
+          "device": "Synthetic",
+          "settings": "High",
+          "resolution": [
+            1920,
+            1080
+          ],
+          "workload": "Harbor",
+          "samples": [
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17},
+            {"frameMs":20,"gpuMs":17}
+          ],
+          "objects": [
+            {
+              "id": "Tree",
+              "gpuMs": 6
+            }
+          ]
+        },
+        "after": {
+          "device": "Synthetic",
+          "settings": "High",
+          "resolution": [
+            1920,
+            1080
+          ],
+          "workload": "Harbor",
+          "samples": [
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12},
+            {"frameMs":15,"gpuMs":12}
+          ],
+          "objects": [
+            {
+              "id": "Tree",
+              "gpuMs": 4,
+              "textureSize": 4096,
+              "maxPixels": 380,
+              "diameterM": 6,
+              "triangles": 120000,
+              "lodCount": 1,
+              "uv": [
+                {
+                  "surfaceM": [
+                    1,
+                    3
+                  ],
+                  "texturePx": [
+                    256,
+                    100
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "FX",
+              "particles": 10000,
+              "shaderMs": 5,
+              "visible": false,
+              "drawCalls": 9
+            },
+            {
+              "id": "WallA",
+              "mesh": "Stone",
+              "material": "Mortar",
+              "drawCalls": 3,
+              "static": true
+            },
+            {
+              "id": "WallB",
+              "mesh": "Stone",
+              "material": "Mortar",
+              "drawCalls": 3,
+              "static": true,
+              "physicsMs": 4
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// eye.mjs: Claude's eye on a browser game. DEV TOOL: lives in tools/, never shipped. Zero dependencies (Node 22+).
+// eye.mjs: Game Eye browser driver. DEV TOOL, never shipped. Zero dependencies (Node 22+).
 // Opens a page in headless Chrome/Edge over the DevTools protocol, waits for window.__eye, runs commands, and
 // prints one JSON line per command (also appended to <out>/eye.jsonl). `view` saves a PNG.
 //
@@ -174,7 +174,11 @@ try {
   const loaded = new Promise((r) => { cdp.on['Page.loadEventFired'] = r; });
   const t0 = Date.now();
   await cdp.send('Page.navigate', { url });
-  await Promise.race([loaded, sleep(opt.timeout)]);
+  // Cancel the losing timer so a successful run can exit before the load deadline.
+  let loadTimer;
+  const deadline = new Promise(resolve => { loadTimer = setTimeout(resolve, opt.timeout); });
+  await Promise.race([loaded, deadline]);
+  clearTimeout(loadTimer);
   const ev = async (expression) => {
     const r = await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);

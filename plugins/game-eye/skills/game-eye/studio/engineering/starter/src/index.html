@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-views="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signal Keep · Game Eye</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+<script type="module" src="./main.mjs"></script>
+</head>
+<body>
+<header>
+ <div class="crest"><svg viewBox="0 0 48 56" width="42" height="48" aria-hidden="true"><path fill="#b7f1d6" d="M2 7 11 12 15 5 19 13 24 1 29 13 33 5 37 12 46 7 42 36 24 54 6 36Z"/><path fill="#143f41" d="M7 14 24 21 41 14 37 34 24 48 11 34Z"/><path fill="#fdd18c" d="m24 16 4 11 8 3-8 2-4 11-4-11-8-2 8-3Z"/></svg>
+  <div><h1>Signal Keep</h1><small>GAME EYE　 /　 TRAINING GROUNDS</small></div>
+ </div>
+ <div class="wallet"><span class="online">Guest · Mock</span><div><span class="gem">◆</span> <strong id="balance">…</strong> SHARD</div></div>
+</header>
+<main>
+ <section class="arenaPanel" aria-label="Training arena">
+  <div class="bar">
+   <div class="switch"><button id="mode2" aria-pressed="true">2D</button><button id="mode3" aria-pressed="false">3D</button></div>
+   <span class="flex"></span>
+   <button id="debug" aria-pressed="false">Vision <kbd>F1</kbd></button>
+   <button id="reset">Reset <kbd>R</kbd></button>
+   <button id="pause">Pause</button>
+  </div>
+   <div class="hud">
+    <div class="meter"><small id="hp">HEALTH</small><progress id="life" max="12" value="12"></progress></div>
+    <div id="quest"></div>
+   </div>
+  <div id="stage">
+   <canvas tabindex="0" id="arena" width="1152" height="720" aria-label="Use arrows to move. Space jumps. J attacks."></canvas>
+   <div id="center" hidden></div>
+  </div>
+  <div class="touch" aria-label="Touch controls">
+   <div id="pad" aria-label="Drag to move" role="group"><i></i></div>
+   <button id="jump">Jump</button><button id="attack">Attack</button>
+  </div>
+  <div class="legend"><span><kbd>W A S D</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>J</kbd> Attack</span><span class="flex"></span><span id="seed"></span></div>
+  <div class="objective"><b>◈</b> <div><h2>Light the beacon</h2><p>Collect the amber shards, avoid the guards and reach the glowing gate.</p></div></div>
+ </section>
+ <aside aria-label="Loadout and workshop">
+  <div class="heading"><h2>Field kit</h2><button id="gate" disabled>Dunes locked</button></div>
+  <div id="items"></div>
+  <div id="stats"></div>
+  <button id="equip" class="primary" disabled>Equip</button>
+  <hr>
+  <h2>Workshop</h2>
+  <div class="operations"><select aria-label="Workshop action" id="sink">
+   <option value="repair">Repair gear</option><option value="craft">Forge upgrade</option>
+   <option value="open">Open pack</option><option value="prestige">Rebirth</option><option value="burn">Burn item</option>
+  </select><button id="prepare">Preview</button></div>
+  <div id="preview" hidden><p id="cost"></p><div class="operations"><button id="cancel">Cancel</button><button class="primary" id="confirm">Confirm</button></div></div>
+  <button id="recover" hidden>Check pending receipt</button>
+  <p id="status" role="status">Test items and credits stay in this session.</p>
+ </aside>
+</main>
+<footer><span>GAME EYE　 /　 OFFLINE</span><span id="perf"></span></footer>
+</body></html>

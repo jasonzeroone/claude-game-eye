@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{digest}}'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Game Eye · Playtest</title>
+<style>
+:root{color-scheme:dark;--mint:#84f1cb;--line:#344352;--panel:#15212c}
+*{box-sizing:border-box;min-width:0}
+body{margin:auto;max-width:1500px;color:#eef4f3;background:#0e1319;font:15px/1.55 system-ui,sans-serif}
+header,main{padding:18px 3%}header{display:flex;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}h1{font-size:22px;font-weight:600}h2{font-size:17px}
+b{color:var(--mint)}header span,small{color:#b2c0cf}
+main{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(280px,1fr);gap:20px}
+nav,footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0}
+input,button,label{font:inherit;accent-color:var(--mint)}
+button,label{background:var(--panel);padding:7px 12px;color:inherit;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button:hover,label:hover{color:var(--mint);border-color:var(--mint)}
+input[type=range]{width:100%}input[type=file]{max-width:100%;display:block;margin:6px 0}
+figure{background:#081219;border:1px solid var(--line);margin:0;display:flex;align-items:center}
+img,video{width:100%;display:block;max-height:64vh;object-fit:contain}
+[hidden]{display:none!important}
+#meta{flex:1;text-align:right}#empty{margin:50px auto}
+aside{background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:9px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 Consolas,monospace;max-height:35vh;overflow:auto}
+#logs{color:#ffd071}#note{color:#b2c0cf;margin-top:10px}
+#trace{max-height:160px;overflow:auto;display:grid;gap:4px}
+#trace button{text-align:left;font-size:13px}
+@media(max-width:850px){main{grid-template-columns:1fr}header{flex-wrap:wrap}figure{flex-wrap:wrap}#meta{text-align:left;flex:auto}}
+</style>
+</head>
+<body>
+<header><h1><b>Game Eye</b> / Playtest</h1><span id="source"></span></header>
+<main>
+<section>
+<nav><button id="shots">Checkpoints</button><button id="film">Recording</button><span id="meta"></span></nav>
+<figure><img id="image" alt="Game checkpoint"><video id="video" controls muted preload="metadata" hidden></video>
+<video id="compare" muted preload="metadata" hidden></video><p id="empty" hidden>No image saved for this step.</p></figure>
+<footer><button id="prev">Previous</button><button id="next">Next</button><button id="branch">Parent</button><b id="step"></b></footer>
+<input id="seek" type="range" aria-label="Recorded action" min="0" step="1">
+<div id="playback" hidden>
+<footer><button id="back">−1/25 s</button><button id="forward">+1/25 s</button></footer>
+<label>Compare with another local recording<input id="upload" type="file" accept="video/webm,video/mp4"></label>
+</div>
+<p id="note">The journal uses action time. Recording alignment is approximate.</p>
+</section>
+<aside>
+<h2>Action history</h2><div id="trace"></div>
+<h2>Game state</h2><pre id="state"></pre>
+<h2>Positions</h2><pre id="positions"></pre>
+<h2>Event log</h2><pre id="logs"></pre>
+</aside>
+</main>
+<script id="payload" type="application/json">{{payload}}</script>
+<script>{{script}}</script>
+</body></html>

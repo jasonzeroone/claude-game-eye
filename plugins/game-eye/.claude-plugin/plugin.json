@@ -1,10 +1,10 @@
 {
   "name": "game-eye",
   "displayName": "Game Eye",
-  "version": "1.0.1",
-  "description": "Lets Claude see your browser game, 3D model or image: what is in view, how far away, what clips and why a model is heavy, as text first and pictures second. Needs Node 22+ and Chrome, Edge or Chromium.",
+  "version": "5.9.0",
+  "description": "Recognize objects, test motion and use local Mneme memory across playtests. Build 2D and 3D games, inspect Unity and Unreal and rehearse loadouts offline.",
   "author": { "name": "JasonZeroOne" },
-  "repository": "https://github.com/jasonzeroone/claude-game-eye",
+  "repository": "https://github.com/YellowStoneCollections/Game-Eye",
   "license": "MIT",
   "keywords": ["vision", "raycast", "threejs", "game-dev", "3d-models", "screenshots", "debugging"]
 }

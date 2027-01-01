@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "puzzle",
+  "checks": [
+    {
+      "id": "puzzle-check",
+      "path": "moves",
+      "op": "lte",
+      "value": 40,
+      "title": "Puzzle move budget"
+    }
+  ]
+}

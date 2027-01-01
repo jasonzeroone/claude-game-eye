@@ -1,0 +1,25 @@
+# Copy to .github/workflows/game-eye.yml in a test project.
+# Place a reviewed Game Eye skill folder at tools/game-eye.
+name: Game Eye release checks
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Smoke test the tool on synthetic evidence
+        run: node tools/game-eye/studio/ci/check.mjs tools/game-eye/studio/example
+      - name: Check project evidence
+        run: node tools/game-eye/studio/ci/check.mjs .

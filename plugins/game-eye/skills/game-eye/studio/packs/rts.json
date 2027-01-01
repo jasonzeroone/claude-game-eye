@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "rts",
+  "checks": [
+    {
+      "id": "rts-check",
+      "path": "population",
+      "op": "gte",
+      "value": 0,
+      "title": "Nonnegative population"
+    }
+  ]
+}

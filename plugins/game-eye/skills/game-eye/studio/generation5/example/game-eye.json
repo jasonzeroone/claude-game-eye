@@ -1,0 +1,41 @@
+{
+  "name":"Estuary · generated paths",
+  "modules":{"generation5":{
+    "grid":[
+      "..........###..........",
+      "...###.....#.....###...",
+      ".....#.....#.....#.....",
+      "...........#...........",
+      "...........#...........",
+      ".......................",
+      "...........#...........",
+      "...........#...........",
+      ".....#.....#.....#.....",
+      "...###.....#.....###...",
+      "..........###.........."
+    ],
+    "cellSize":2,"origin":[-23,-11],"ground":0,"agentHeight":1.8,
+    "locations":[
+      {"id":"West","kind":"spawn","cell":[1,5]},
+      {"id":"East","kind":"spawn","cell":[21,5]},
+      {"id":"Hall","kind":"interior","cell":[6,4]},
+      {"id":"Quarry","kind":"resource","resource":"ore","amount":5,"cell":[2,7]},
+      {"id":"Mine","kind":"resource","resource":"ore","amount":3,"cell":[16,2]},
+      {"id":"Pass","kind":"poi","cell":[11,5]}
+    ],
+    "snapshot":{"engine":"Grid","objects":[
+      {"id":"Tower","center":[6,2,4],"size":[2,4,2],"visible":true,"solid":true},
+      {"id":"Rampart","center":[-6,2,-6],"size":[2,4,2],"visible":true,"solid":true}
+    ]},
+    "events":[
+      {"kind":"visit","cell":[8,5]},
+      {"kind":"visit","cell":[9,5]},
+      {"kind":"visit","cell":[10,5]},
+      {"kind":"death","cell":[11,5]},
+      {"kind":"visit","cell":[12,5]},
+      {"kind":"death","cell":[11,5]}
+    ],
+    "resourceRadius":10,"maxTravel":45,"maxEmpty":10,
+    "sweep":{"first":22,"count":3000,"wallChance":0.11}
+  }}
+}
